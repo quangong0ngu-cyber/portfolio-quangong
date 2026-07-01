@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio | Quang UET</title>
+    <style>
+        /* Toàn bộ Font và Reset CSS theo phong cách tối giản của trang gốc */
+        * { 
+            box-sizing: border-box; 
+            margin: 0; 
+            padding: 0; 
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+        scroll-behavior: smooth;
+        body { 
+            background-color: #ffffff; 
+            color: #111111; 
+            line-height: 1.6;
+        }
+        
+        /* Thanh điều hướng (Navbar) tinh tế */
+        nav { 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center;
+            padding: 25px 8%; 
+            background: rgba(255, 255, 255, 0.95); 
+            backdrop-filter: blur(10px);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid rgba(0,0,0,0.03);
+        }
+        nav .logo { font-size: 1.1em; font-weight: 700; letter-spacing: -0.5px; }
+        nav .logo em { color: #0066cc; font-style: normal; margin-right: 4px; }
+        nav .links a { 
+            text-decoration: none; 
+            color: #666; 
+            margin-left: 30px; 
+            font-size: 0.95em;
+            font-weight: 500; 
+            transition: color 0.2s;
+        }
+        nav .links a:hover { color: #000; }
+        nav .btn-cta {
+            background: #111;
+            color: #fff !important;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 0.9em !important;
+        }
+        nav .btn-cta:hover { background: #333; }
+
+        /* Khung chuẩn của phần Hero (Trang chủ) từ trang gốc */
+        .hero { 
+            padding: 120px 8% 80px 8%; 
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .hero .msv { 
+            font-size: 0.85em; 
+            color: #86868b; 
+            font-weight: 600;
+            letter-spacing: 1px;
+            margin-bottom: 20px;
+        }
+        .hero h1 { 
+            font-size: 4.5em; 
+            font-weight: 800;
+            letter-spacing: -2px;
+            line-height: 1.1; 
+            margin-bottom: 25px;
+        }
+        .hero h1 span { color: #0066cc; }
+        .hero p { 
+            font-size: 1.25em; 
+            color: #515154; 
+            max-width: 650px; 
+            line-height: 1.6;
+            margin-bottom: 40px;
+        }
+        
+        /* Chỉ số đếm (Stats) nằm ngang độc quyền của trang gốc */
+        .hero-stats {
+            display: flex;
+            gap: 40px;
+            margin-bottom: 50px;
+        }
+        .stat-item { display: flex; flex-direction: column; }
+        .stat-item .num { font-size: 1.8em; font-weight: 700; color: #111; }
+        .stat-item .label { font-size: 0.85em; color: #86868b; font-weight: 500; }
+
+        /* Thẻ Tags bo tròn mềm mại */
+        .tags { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 20px; }
+        .tags span { 
+            background: #f5f5f7; 
+            color: #1d1d1f; 
+            padding: 8px 16px; 
+            border-radius: 20px; 
+            font-size: 0.9em; 
+            font-weight: 500;
+        }
+
+        /* Định dạng chung cho các Mục lớn (Section) */
+        .section-container {
+            padding: 90px 8%;
+            max-width: 1200px;
+            margin: 0 auto;
+            border-top: 1px solid #f5f5f7;
+        }
+        .section-title {
+            font-size: 2em;
+            font-weight: 700;
+            letter-spacing: -1px;
+            margin-bottom: 40px;
+            color: #111;
+        }
+
+        /* 1. Thiết kế trang Giới thiệu */
+        .about-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+        }
+        .about-box h3 { font-size: 1.2em; font-weight: 600; margin-bottom: 12px; color: #111; }
+        .about-box p { color: #515154; font-size: 1.05em; text-align: justify; }
+
+        /* 2. Thiết kế cấu trúc lưới trang Dự án phẳng, tinh tế */
+        .project-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+            gap: 30px;
+        }
+        .project-card {
+            background: #fbfbfd;
+            border: 1px solid #e8e8ed;
+            padding: 30px;
+            border-radius: 18px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+        .project-card:hover {
+            transform: translateY(-4px);
+            background: #ffffff;
+            box-shadow: 0 12px 30px rgba(0,0,0,0.04);
+            border-color: #d2d2d7;
+        }
+        .project-card h3 { font-size: 1.15em; font-weight: 600; margin-bottom: 15px; color: #1d1d1f; line-height: 1.4; }
+        .project-card p { font-size: 0.95em; color: #515154; margin-bottom: 8px; }
+        .project-card p strong { color: #111; }
+        .project-card .view-link {
+            display: inline-flex;
+            align-items: center;
+            margin-top: 20px;
+            color: #0066cc;
+            text-decoration: none;
+            font-size: 0.95em;
+            font-weight: 500;
+        }
+        .project-card .view-link:hover { text-decoration: underline; }
+
+        /* 3. Trang Tổng kết */
+        .summary-wrapper {
+            background: #f5f5f7;
+            padding: 40px;
+            border-radius: 20px;
+        }
+        .summary-block { margin-bottom: 30px; }
+        .summary-block:last-child { margin-bottom: 0; }
+        .summary-block h4 { font-size: 1.15em; font-weight: 600; margin-bottom: 10px; color: #111; }
+        .summary-block p { color: #515154; font-size: 1.05em; text-align: justify; }
+
+        /* Chân trang (Footer) */
+        footer { 
+            padding: 50px 8%; 
+            text-align: center; 
+            background: #ffffff; 
+            color: #86868b; 
+            font-size: 0.85em;
+            border-top: 1px solid #f5f5f7;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Thanh điều hướng gốc -->
+    <nav>
+        <div class="logo"><em>Q</em>Quang</div>
+        <div class="links">
+            <a href="#hero">Trang chủ</a>
+            <a href="#gioi-thieu">Giới thiệu</a>
+            <a href="#du-an">Dự án</a>
+            <a href="#tong-ket">Tổng kết</a>
+            <a href="#gioi-thieu" class="btn-cta">Xem Portfolio →</a>
+        </div>
+    </nav>
+
+    <!-- Khối chính (Hero Section) phong cách Minh Portfolio -->
+    <section id="hero" class="hero">
+        <div class="msv">MSV: 2502XXXX · UET</div>
+        <h1>
+            <span>Portfolio</span><br>
+            Quang
+        </h1>
+        <p>Sinh viên ngành Vật lý Kỹ thuật — Trường Đại học Công nghệ (UET). Đam mê ứng dụng công nghệ, tối ưu thuật toán và không ngừng học hỏi để tạo ra các giải pháp số thực tế.</p>
+        
+        <div class="hero-stats">
+            <div class="stat-item"><span class="num">2026</span><span class="label">Năm học</span></div>
+            <div class="stat-item"><span class="num">UET</span><span class="label">Trường đại học</span></div>
+            <div class="stat-item"><span class="num">∞</span><span class="label">Đang học hỏi</span></div>
+        </div>
+
+        <div class="tags">
+            <span>Vật lý Kỹ thuật 📐</span>
+            <span>Python Lập trình 💻</span>
+            <span>AutoCAD Thiết kế 🚀</span>
+            <span>Kỹ năng số ✨</span>
+        </div>
+    </section>
+
+    <!-- I. Mục lớn 1: Trang Giới thiệu -->
+    <section id="gioi-thieu" class="section-container">
+        <h2 class="section-title">I. Trang Giới thiệu</h2>
+        <div class="about-grid">
+            <div class="about-box">
+                <h3>Về bản thân</h3>
+                <p>Mình là Quang, hiện là sinh viên khoa Vật lý Kỹ thuật và Công nghệ Nano tại UET. Bên cạnh kiến thức chuyên ngành, mình rất thích tìm tòi về lập trình thuật toán, thiết kế đồ họa kỹ thuật, đồng thời có sở thích theo dõi các giải đấu Esports lớn như LCK và thư giãn bằng các bộ truyện manga/anime kinh điển.</p>
+            </div>
+            <div class="about-box">
+                <h3>Mục tiêu & Định hướng</h3>
+                <p>Mục tiêu học tập hiện tại của mình là kết hợp chặt chẽ tư duy phân tích hệ thống vật lý với sức mạnh xử lý dữ liệu của ngôn ngữ lập trình Python. Định hướng cá nhân là làm chủ các công cụ mô phỏng 3D như AutoCAD và ứng dụng AI để tạo ra các sản phẩm nội dung kỹ thuật trực quan, có tính ứng dụng thực tiễn cao.</p>
+            </div>
+            <div class="about-box">
+                <h3>Mục tiêu của Portfolio</h3>
+                <p>Hồ sơ năng lực này được tạo ra nhằm mục đích thể hiện rõ ràng các kỹ năng số đã tích lũy trong suốt học kỳ, đồng thời đóng vai trò như một không gian lưu trữ trực tuyến giúp mình quản lý, phân loại các sản phẩm cá nhân để dễ dàng truy cập, chia sẻ rộng rãi tới giảng viên và bạn bè.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- II. Mục lớn 2: Trang Dự án (Gồm đầy đủ 6 bài tập yêu cầu) -->
+    <section id="du-an" class="section-container">
+        <h2 class="section-title">II. Trang Dự án</h2>
+        <div class="project-grid">
+            
+            <!-- Bài 1 -->
+            <div class="project-card">
+                <div>
+                    <h3>Bài tập 1 - Bài 1:<br>Máy tính và các thiết bị ngoại vi</h3>
+                    <p><strong>Mục tiêu:</strong> Hiểu rõ kiến trúc phần cứng máy tính và nguyên lý giao tiếp với các thiết bị ngoại vi.</p>
+                    <p><strong>Quá trình:</strong> Nghiên cứu hệ thống phần cứng, lập bảng so sánh hiệu năng các linh kiện đầu vào/đầu ra và kết xuất báo cáo.</p>
+                </div>
+                <a href="#" class="view-link">Xem sản phẩm đính kèm (PDF) ↗</a>
+            </div>
+
+            <!-- Bài 2 -->
+            <div class="project-card">
+                <div>
+                    <h3>Bài tập 2 - Bài 2:<br>Khai thác dữ liệu và thông tin</h3>
+                    <p><strong>Mục tiêu:</strong> Làm chủ các kỹ thuật tìm kiếm nâng cao để sàng lọc và xác thực thông tin trên không gian mạng.</p>
+                    <p><strong>Quá trình:</strong> Ứng dụng các toán tử tìm kiếm chuyên sâu để thu thập dữ liệu phục vụ nghiên cứu khoa học một cách chính xác.</p>
+                </div>
+                <a href="#" class="view-link">Xem đường link video sản phẩm ↗</a>
+            </div>
+
+            <!-- Bài 3 -->
+            <div class="project-card">
+                <div>
+                    <h3>Bài tập 2 - Bài 3:<br>Tổng quan về trí tuệ nhân tạo</h3>
+                    <p><strong>Mục tiêu:</strong> Nắm vững khái niệm nền tảng về AI và cách áp dụng công cụ AI vào học tập chuyên ngành.</p>
+                    <p><strong>Quá trình:</strong> Triển khai nghiên cứu ứng dụng AI vào thiết kế đồ họa kỹ thuật, cụ thể là phân tích quỹ đạo chuyển động vật lý.</p>
+                </div>
+                <a href="#" class="view-link">Xem báo cáo nghiên cứu AI ↗</a>
+            </div>
+
+            <!-- Bài 4 -->
+            <div class="project-card">
+                <div>
+                    <h3>Bài tập 3 - Bài 4:<br>Giao tiếp và hợp tác trong môi trường số</h3>
+                    <p><strong>Mục tiêu:</strong> Tối ưu hóa hiệu suất làm việc nhóm thông qua các nền tảng đám mây và lưu trữ số dùng chung.</p>
+                    <p><strong>Quá trình:</strong> Phối hợp cùng các thành viên thiết lập không gian làm việc số, phân chia tiến độ công việc và minh chứng bằng sơ đồ.</p>
+                </div>
+                <a href="#" class="view-link">Xem hình ảnh làm việc nhóm ↗</a>
+            </div>
+
+            <!-- Bài 5 -->
+            <div class="project-card">
+                <div>
+                    <h3>Bài tập 2 - Bài 5:<br>Sáng tạo nội dung số</h3>
+                    <p><strong>Mục tiêu:</strong> Sử dụng linh hoạt công cụ thiết kế đồ họa và kỹ thuật biên tập để truyền tải thông điệp sáng tạo.</p>
+                    <p><strong>Quá trình:</strong> Lên ý tưởng xây dựng kịch bản nội dung, thiết kế poster truyền thông phối hợp làm video ngắn giới thiệu dự án.</p>
+                </div>
+                <a href="#" class="view-link">Xem liên kết sản phẩm sáng tạo ↗</a>
+            </div>
+
+            <!-- Bài 6 -->
+            <div class="project-card">
+                <div>
+                    <h3>Bài tập 4 - Bài 6:<br>An toàn và liêm chính học thuật</h3>
+                    <p><strong>Mục tiêu:</strong> Thực thi đúng các quy chuẩn trích dẫn khoa học, tôn trọng bản quyền và bảo mật dữ liệu số cá nhân.</p>
+                    <p><strong>Quá trình:</strong> Phân tích các trường hợp thực tế liên quan đến sở hữu trí tuệ và thiết lập bộ quy tắc chuẩn mực khi trích dẫn tài liệu.</p>
+                </div>
+                <a href="#" class="view-link">Xem tiểu luận liên chính học thuật ↗</a>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- III. Mục lớn 3: Trang Tổng kết -->
+    <section id="tong-ket" class="section-container">
+        <h2 class="section-title">III. Trang Tổng kết</h2>
+        <div class="summary-wrapper">
+            <div class="summary-block">
+                <h4>Trải nghiệm và cảm nhận cá nhân</h4>
+                <p>Hành trình xây dựng hệ thống Portfolio trực tuyến này giúp mình có một cái nhìn tổng quan và sâu sắc hơn về hành trình học tập đã qua. Việc tự tay sắp xếp, chọn lọc lại từng sản phẩm bài tập không chỉ mang đến niềm vui khi thấy thành quả của mình được số hóa một cách chuyên nghiệp mà còn tạo động lực lớn cho các dự án tiếp theo.</p>
+            </div>
+            <div class="summary-block">
+                <h4>Kiến thức và kỹ năng quan trọng nhất đã học được</h4>
+                <p>Khóa học đã trang bị cho mình nền tảng vững vàng về việc tổ chức dữ liệu cá nhân trên môi trường web. Mình đã làm quen và làm chủ tư duy xây dựng giao diện bằng ngôn ngữ HTML/CSS, hiểu cách tối ưu cấu trúc bài viết để người xem dễ dàng theo dõi, và nắm rõ quy trình vận hành phân phối mã nguồn thông qua hệ thống lưu trữ đám mây.</p>
+            </div>
+            <div class="summary-block">
+                <h4>Điểm tâm đắc nhất và những thách thức gặp phải</h4>
+                <p><strong>Điểm tâm đắc:</strong> Hệ thống giao diện hiển thị gọn gàng, mang tính cá nhân hóa cao và phản ánh chính xác các cột mốc đồ án mình từng thực hiện là điều mình tự hào nhất.</p>
+                <p><strong>Thách thức:</strong> Khó khăn lớn nhất nằm ở khâu tổng hợp thông tin, làm thế nào để cô đọng mục tiêu và quy trình thực hiện của 6 bài tập lớn thành các mô tả ngắn gọn nhưng vẫn đảm bảo tính học thuật cao. Đồng thời, việc tinh chỉnh CSS để các khối thông tin co giãn mượt mà trên mọi thiết bị cũng đòi hỏi sự tỉ mỉ rất lớn.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Chân trang -->
+    <footer>
+        <p>© 2026 Quang. Thiết kế và tối ưu hóa dựa trên khung năng lực Kỹ năng số UET.</p>
+    </footer>
+
+</body>
+</html>
